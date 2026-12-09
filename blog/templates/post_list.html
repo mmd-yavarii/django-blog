@@ -1,90 +1,489 @@
 {% load static %}
+
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Posts</title>
-        <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+        <title>Explore Posts | MyBlog</title>
+
+        <style>
+            /* =========================
+           Global Styles
+        ========================= */
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                min-height: 100vh;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                background: #f8fafc;
+                color: #1e293b;
+            }
+
+            a {
+                text-decoration: none;
+            }
+
+            /* =========================
+           Header
+        ========================= */
+
+            .main-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                min-height: 70px;
+                padding: 15px 5%;
+                background: white;
+                border-bottom: 1px solid #e2e8f0;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            }
+
+            .logo a {
+                color: #4338ca;
+                font-size: 24px;
+                font-weight: 700;
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+            }
+
+            .nav-links a {
+                color: #475569;
+                font-size: 14px;
+                font-weight: 600;
+                transition: color 0.2s;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #4338ca;
+            }
+
+            /* =========================
+           Main Container
+        ========================= */
+
+            .posts-container {
+                width: 100%;
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 30px 25px;
+            }
+
+            /* =========================
+           Search Form
+        ========================= */
+
+            .search-form {
+                display: flex;
+                align-items: stretch;
+                gap: 10px;
+                width: 100%;
+                margin-bottom: 30px;
+                padding: 8px;
+                background: white;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            }
+
+            .search-form input {
+                flex: 1;
+                width: 100%;
+                min-width: 0;
+                padding: 12px 15px;
+                border: none;
+                outline: none;
+                background: transparent;
+                color: #1e293b;
+                font-size: 15px;
+            }
+
+            .search-form input::placeholder {
+                color: #94a3b8;
+            }
+
+            .search-form button {
+                flex-shrink: 0;
+                padding: 12px 25px;
+                border: none;
+                border-radius: 9px;
+                background: #4338ca;
+                color: white;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+
+            .search-form button:hover {
+                background: #3730a3;
+            }
+
+            /* =========================
+           Section Title
+        ========================= */
+
+            .posts-title {
+                margin-bottom: 22px;
+                color: #1e293b;
+                font-size: 25px;
+                font-weight: 700;
+            }
+
+            /* =========================
+           Posts Grid
+        ========================= */
+
+            .posts-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 22px;
+                width: 100%;
+                align-items: stretch;
+            }
+
+            /* =========================
+           Post Card
+        ========================= */
+
+            .post-card {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+                width: 100%;
+                padding: 16px;
+                background: white;
+                border: 1px solid #e2e8f0;
+                border-radius: 14px;
+                overflow: hidden;
+                transition:
+                    transform 0.2s,
+                    box-shadow 0.2s;
+            }
+
+            .post-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+            }
+
+            /* =========================
+           Post Links
+        ========================= */
+
+            .post-link {
+                display: block;
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .post-title .post-link {
+                color: #4338ca;
+                transition: color 0.2s;
+            }
+
+            .post-title .post-link:hover {
+                color: #3730a3;
+                text-decoration: underline;
+            }
+
+            /* =========================
+           Post Image
+        ========================= */
+
+            .post-image {
+                display: block;
+                width: 100%;
+                height: 210px;
+                margin-bottom: 16px;
+                border-radius: 10px;
+                object-fit: cover;
+                object-position: center;
+                background: #f1f5f9;
+                cursor: pointer;
+            }
+
+            /* =========================
+           Post Content
+        ========================= */
+
+            .post-title {
+                margin-bottom: 12px;
+                color: #4338ca;
+                font-size: 20px;
+                line-height: 1.5;
+                overflow-wrap: anywhere;
+            }
+
+            .post-description {
+                margin-bottom: 20px;
+                color: #475569;
+                font-size: 14px;
+                line-height: 1.8;
+                overflow-wrap: anywhere;
+            }
+
+            /* =========================
+           Post Information
+        ========================= */
+
+            .post-info {
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+                margin-top: auto;
+                padding-top: 15px;
+                border-top: 1px solid #f1f5f9;
+                color: #64748b;
+                font-size: 12px;
+            }
+
+            .post-info span {
+                overflow-wrap: anywhere;
+            }
+
+            /* =========================
+           Empty State
+        ========================= */
+
+            .empty-posts {
+                grid-column: 1 / -1;
+                padding: 50px 20px;
+                text-align: center;
+                background: white;
+                border: 1px solid #e2e8f0;
+                border-radius: 14px;
+            }
+
+            .empty-posts h3 {
+                margin-bottom: 12px;
+                color: #1e293b;
+                font-size: 20px;
+            }
+
+            .empty-posts p {
+                color: #64748b;
+                font-size: 14px;
+            }
+
+            /* =========================
+           Tablet
+        ========================= */
+
+            @media (max-width: 1000px) {
+                .posts-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 18px;
+                }
+            }
+
+            /* =========================
+           Mobile
+        ========================= */
+
+            @media (max-width: 600px) {
+                .main-header {
+                    padding: 15px 18px;
+                }
+
+                .logo a {
+                    font-size: 21px;
+                }
+
+                .nav-links {
+                    gap: 15px;
+                }
+
+                .nav-links a {
+                    font-size: 13px;
+                }
+
+                .posts-container {
+                    padding: 20px 14px;
+                }
+
+                .posts-grid {
+                    grid-template-columns: 1fr;
+                    gap: 16px;
+                }
+
+                .posts-title {
+                    font-size: 22px;
+                }
+
+                .post-card {
+                    padding: 14px;
+                }
+
+                .post-image {
+                    height: 220px;
+                }
+
+                .post-title {
+                    font-size: 19px;
+                }
+
+                .search-form {
+                    gap: 5px;
+                    padding: 6px;
+                }
+
+                .search-form input {
+                    padding: 10px 8px;
+                    font-size: 13px;
+                }
+
+                .search-form button {
+                    padding: 10px 14px;
+                    font-size: 13px;
+                }
+            }
+
+            /* =========================
+           Small Mobile
+        ========================= */
+
+            @media (max-width: 380px) {
+                .main-header {
+                    flex-direction: column;
+                    gap: 12px;
+                }
+
+                .nav-links {
+                    width: 100%;
+                    justify-content: center;
+                }
+
+                .search-form button {
+                    padding: 10px;
+                }
+            }
+        </style>
     </head>
 
     <body>
+        <!-- =========================
+         Header
+    ========================== -->
+
         <header class="main-header">
             <div class="logo">
                 <a href="/">MyBlog</a>
             </div>
 
             <nav class="nav-links">
-                <a href="{% url 'blog:post_list' %}" class="{% if request.resolver_match.url_name == 'post_list' %}active{% endif %}">Posts</a>
+                <a href="{% url 'blog:post_list' %}" class="{% if request.resolver_match.url_name == 'post_list' %}active{% endif %}"> Posts </a>
 
                 {% if user.is_authenticated %}
-                <a href="{% url 'accounts:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Profile</a>
+
+                <a href="{% url 'accounts:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}"> Profile </a>
+
                 {% else %}
-                <a href="{% url 'accounts:signup' %}" class="{% if request.resolver_match.url_name == 'signup' %}active{% endif %}">Sign up</a>
+
+                <a href="{% url 'accounts:signup' %}" class="{% if request.resolver_match.url_name == 'signup' %}active{% endif %}"> Sign up </a>
+
                 {% endif %}
             </nav>
         </header>
 
-        <main style="padding: 20px">
-            <form
-                action=""
-                method="GET"
-                class="search-form"
-                style="
-                    display: flex;
-                    align-items: stretch;
-                    gap: 10px;
-                    width: 100%;
-                    max-width: 100%;
-                    margin: 20px 0;
-                    padding: 8px;
-                    background: #ffffff;
-                    border: 1px solid #e2e8f0;
-                    border-radius: 12px;
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-                    box-sizing: border-box;
-                "
-            >
-                <input
-                    type="search"
-                    name="search"
-                    placeholder="Search posts, topics, authors..."
-                    value="{{ request.GET.search|default:'' }}"
-                    required
-                    style="
-                        flex: 1;
-                        width: 100%;
-                        min-width: 0;
-                        padding: 12px 15px;
-                        border: none;
-                        outline: none;
-                        background: transparent;
-                        color: #1e293b;
-                        font-size: 15px;
-                        font-family: inherit;
-                        box-sizing: border-box;
-                    "
-                />
+        <!-- =========================
+         Main Content
+    ========================== -->
 
-                <button
-                    type="submit"
-                    style="
-                        flex-shrink: 0;
-                        padding: 12px 24px;
-                        border: none;
-                        border-radius: 9px;
-                        background: #4338ca;
-                        color: white;
-                        font-size: 14px;
-                        font-weight: 600;
-                        font-family: inherit;
-                        cursor: pointer;
-                        white-space: nowrap;
-                    "
-                >
-                    Search
-                </button>
+        <main class="posts-container">
+            <!-- Search Form -->
+
+            <form action="" method="GET" class="search-form">
+                <input type="search" name="search" placeholder="Search posts, topics, authors..." value="{{ search }}" required />
+
+                <button type="submit">Search</button>
             </form>
+
+            <!-- Posts Section -->
+
+            <section>
+                <h2 class="posts-title">{% if search %} Search Results {% else %} Explore Posts {% endif %}</h2>
+
+                <div class="posts-grid">
+                    {% for post in posts %}
+
+                    <article class="post-card">
+                        <!-- Post Image -->
+
+                        {% if post.cover_image %}
+
+                        <a href="{% url 'blog:post_details' id=post.id %}" class="post-link" aria-label="View {{ post.title }}">
+                            <img class="post-image" src="{{ post.cover_image.url }}" alt="{{ post.title }}" />
+                        </a>
+
+                        {% endif %}
+
+                        <!-- Post Title -->
+
+                        <h3 class="post-title">
+                            <a href="{% url 'blog:post_details' id=post.id %}" class="post-link"> {{ post.title }} </a>
+                        </h3>
+
+                        <!-- Post Description -->
+
+                        <p class="post-description">{{ post.description|truncatewords:40 }}</p>
+
+                        <!-- Post Information -->
+
+                        <div class="post-info">
+                            <span> Author: {{ post.author.username }} </span>
+
+                            <span> Category: {{ post.get_category_display }} </span>
+
+                            <span> Published: {{ post.created_at|date:"M d, Y" }} </span>
+                        </div>
+
+                        {% if request.user.is_authenticated and post.author == request.user %}
+                        <a
+                            href="{% url 'edit_post' id=post.id %}"
+                            style="
+                                display: inline-block;
+                                padding: 8px 14px;
+                                background-color: #ede9fe;
+                                color: #5b21b6;
+                                border: 1px solid #d2c4e8;
+                                border-radius: 8px;
+                                font-size: 13px;
+                                font-weight: 700;
+                                text-decoration: none;
+                                position: absolute;
+                                top: 10px;
+                                right: 10px;
+                            "
+                        >
+                            ✎ Edit This Post
+                        </a>
+                        {%endif%}
+                    </article>
+
+                    {% empty %}
+
+                    <div class="empty-posts">
+                        <h3>No Posts Found</h3>
+
+                        <p>{% if search %} No posts matched your search. {% else %} There are no published posts yet. {% endif %}</p>
+                    </div>
+
+                    {% endfor %}
+                </div>
+            </section>
         </main>
     </body>
 </html>

@@ -14,6 +14,7 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_GET , require_POST , require_http_methods
 
 from django.contrib.auth.models import User
+from blog.models import PostModel
 
 
 token_obj = PasswordResetTokenGenerator()
@@ -74,7 +75,8 @@ def logout_view (request):
 @login_required(login_url="accounts:login")
 @require_GET
 def profile_view (request):
-    return render(request , "profile.html")
+    posts =  PostModel.objects.filter(author=request.user)
+    return render(request , "profile.html" , {"posts" : posts})
 
 
 # edit profile 
