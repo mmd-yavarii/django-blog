@@ -1,0 +1,90 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Posts</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    </head>
+
+    <body>
+        <header class="main-header">
+            <div class="logo">
+                <a href="/">MyBlog</a>
+            </div>
+
+            <nav class="nav-links">
+                <a href="{% url 'blog:post_list' %}" class="{% if request.resolver_match.url_name == 'post_list' %}active{% endif %}">Posts</a>
+
+                {% if user.is_authenticated %}
+                <a href="{% url 'accounts:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Profile</a>
+                {% else %}
+                <a href="{% url 'accounts:signup' %}" class="{% if request.resolver_match.url_name == 'signup' %}active{% endif %}">Sign up</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main style="padding: 20px">
+            <form
+                action=""
+                method="GET"
+                class="search-form"
+                style="
+                    display: flex;
+                    align-items: stretch;
+                    gap: 10px;
+                    width: 100%;
+                    max-width: 100%;
+                    margin: 20px 0;
+                    padding: 8px;
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 12px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+                    box-sizing: border-box;
+                "
+            >
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="Search posts, topics, authors..."
+                    value="{{ request.GET.search|default:'' }}"
+                    required
+                    style="
+                        flex: 1;
+                        width: 100%;
+                        min-width: 0;
+                        padding: 12px 15px;
+                        border: none;
+                        outline: none;
+                        background: transparent;
+                        color: #1e293b;
+                        font-size: 15px;
+                        font-family: inherit;
+                        box-sizing: border-box;
+                    "
+                />
+
+                <button
+                    type="submit"
+                    style="
+                        flex-shrink: 0;
+                        padding: 12px 24px;
+                        border: none;
+                        border-radius: 9px;
+                        background: #4338ca;
+                        color: white;
+                        font-size: 14px;
+                        font-weight: 600;
+                        font-family: inherit;
+                        cursor: pointer;
+                        white-space: nowrap;
+                    "
+                >
+                    Search
+                </button>
+            </form>
+        </main>
+    </body>
+</html>

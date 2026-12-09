@@ -12,6 +12,20 @@
     </head>
 
     <body class="profile-page">
+        <header class="main-header">
+            <div class="logo">
+                <a href="/">MyBlog</a>
+            </div>
+            <nav class="nav-links">
+                <a href="{% url 'blog:post_list' %}" class="{% if request.resolver_match.url_name == 'post_list' %}active{% endif %}"> Posts </a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'accounts:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}"> Profile </a>
+                {% else %}
+                <a href="{% url 'accounts:signup' %}" class="{% if request.resolver_match.url_name == 'signup' %}active{% endif %}"> Sign up </a>
+                {% endif %}
+            </nav>
+        </header>
+
         <main class="profile-container">
             <!-- Profile Header -->
             <section class="profile-header">
