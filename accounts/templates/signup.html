@@ -1,0 +1,33 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Create Account</title>
+
+        <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    </head>
+
+    <body>
+        <div class="signup-container">
+            <div class="header">
+                <h1>Create Account</h1>
+                <p>Join us and get started today.</p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %} {{ form.as_p }}
+
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+
+            <div class="footer">
+                Already have an account?
+                <a href="{% url 'accounts:login' %}">Login</a>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,74 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Edit Profile</title>
+
+        <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    </head>
+
+    <body class="profile-page">
+        <main class="profile-container">
+            <!-- Header -->
+            <section class="profile-header">
+                <div class="avatar">{{ request.user.username|first|upper }}</div>
+
+                <h1>Edit Profile</h1>
+
+                <p class="profile-subtitle">Update your personal information</p>
+            </section>
+
+            <!-- Edit Form -->
+            <section class="profile-details">
+                <div class="section-heading">
+                    <h2>Personal Information</h2>
+                    <p>Manage your account details</p>
+                </div>
+
+                <form method="POST" class="edit-profile-form">
+                    {% csrf_token %} {% for field in form %}
+
+                    <div class="edit-form-group">
+                        <label for="{{ field.id_for_label }}"> {{ field.label }} </label>
+
+                        {{ field }} {% if field.errors %}
+                        <div class="field-error">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    {% endfor %} {% if form.non_field_errors %}
+                    <div class="field-error">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <button type="submit" class="save-button">Save Changes</button>
+                </form>
+            </section>
+
+            <!-- Security -->
+            <section class="security-section">
+                <div class="section-heading">
+                    <h2>Security</h2>
+                    <p>Keep your account secure</p>
+                </div>
+
+                <div class="security-card">
+                    <div>
+                        <h3>Password</h3>
+                        <p>Change your account password regularly.</p>
+                    </div>
+
+                    <a href="{% url 'accounts:password_change' %}" class="security-button"> Change Password </a>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <div class="profile-footer">
+                <a href="{% url 'accounts:profile' %}"> Back to Profile </a>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,25 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Email Sent</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    </head>
+
+    <body>
+        <main class="signup-container">
+            <div class="header">
+                <h1>Email Sent Successfully!</h1>
+
+                <p>We've sent you an email with instructions to reset your password.</p>
+            </div>
+
+            <div class="footer">
+                <a href="{% url 'accounts:login' %}"> Back to Login </a>
+            </div>
+        </main>
+    </body>
+</html>

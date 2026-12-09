@@ -1,0 +1,84 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>My Profile</title>
+
+        <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    </head>
+
+    <body class="profile-page">
+        <main class="profile-container">
+            <!-- Profile Header -->
+            <section class="profile-header">
+                <div class="avatar">{{ request.user.username|first|upper }}</div>
+
+                <h1>{{ request.user.get_full_name|default:request.user.username }}</h1>
+
+                <p class="profile-subtitle">Welcome to your personal dashboard</p>
+
+                <span class="account-badge">
+                    <span class="status-dot"></span>
+                    Active Account
+                </span>
+            </section>
+
+            <!-- Account Information -->
+            <section class="profile-details">
+                <div class="section-heading">
+                    <h2>Account Information</h2>
+                    <p>Your personal account details</p>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Username</span>
+                        <span class="info-value"> {{ request.user.username }} </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Email Address</span>
+                        <span class="info-value"> {{ request.user.email|default:"Not provided" }} </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">First Name</span>
+                        <span class="info-value"> {{ request.user.first_name|default:"Not provided" }} </span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Last Name</span>
+                        <span class="info-value"> {{ request.user.last_name|default:"Not provided" }} </span>
+                    </div>
+
+                    <div class="info-item full-width">
+                        <span class="info-label">Member Since</span>
+                        <span class="info-value"> {{ request.user.date_joined|date:"F d, Y" }} </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Actions -->
+            <section class="profile-actions">
+                <a href="{% url 'accounts:profile_edit' %}" class="edit-button"> Edit Profile </a>
+
+                <form method="POST" action="{% url 'accounts:logout' %}" onsubmit="return confirmLogout();">
+                    {% csrf_token %}
+
+                    <button type="submit" class="logout-button">Logout</button>
+                </form>
+            </section>
+        </main>
+
+        <!-- JavaScript -->
+        <script>
+            function confirmLogout() {
+                return confirm('Are you sure you want to logout?');
+            }
+        </script>
+    </body>
+</html>
